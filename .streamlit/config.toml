@@ -1,0 +1,6 @@
+[general]
+browser.gatherUsageStats = false
+
+[server]
+headless = true
+
