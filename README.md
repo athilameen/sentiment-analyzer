@@ -1,14 +1,15 @@
 ---
-title: Streamlit Template Space
+title: Sentiment Analyzer
 emoji: 🚀
 colorFrom: red
 colorTo: red
 sdk: docker
 app_port: 8501
 tags:
-  - streamlit
+- streamlit
 pinned: false
-short_description: Streamlit template space
+short_description: A simple yet smart sentiment analysis tool
+license: mit
 ---
 
 # Welcome to Streamlit!
