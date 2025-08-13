@@ -1,15 +1,12 @@
 import os
 
-# Force Streamlit to use a writable config directory
+# Force Streamlit to use a writable directory
 os.environ["STREAMLIT_CONFIG_DIR"] = "/tmp/.streamlit"
-
-# Create the folder if it doesn't exist
 os.makedirs("/tmp/.streamlit", exist_ok=True)
 
 # Disable usage stats to avoid writing to /.streamlit
-with open("/tmp/.streamlit/config.toml", "w") as f:
-    f.write("[general]\n")
-    f.write("browser.gatherUsageStats = false\n")
+os.environ["STREAMLIT_BROWSER_GATHERUSAGESTATS"] = "false"
+
 
 import streamlit as st
 import pandas as pd
