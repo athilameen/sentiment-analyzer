@@ -1,7 +1,7 @@
 import os
 
 # Force Streamlit to use a writable directory
-os.environ["STREAMLIT_CONFIG_DIR"] = "/tmp/.streamlit"
+os.environ["STREAMLIT_CONFIG_DIR"] = ".streamlit"
 os.makedirs("/tmp/.streamlit", exist_ok=True)
 
 # Disable usage stats to avoid writing to /.streamlit
