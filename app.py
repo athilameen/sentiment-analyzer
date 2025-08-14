@@ -1,11 +1,17 @@
 import os
 
-# Force Streamlit to use a writable directory
-os.environ["STREAMLIT_CONFIG_DIR"] = ".streamlit"
-os.makedirs("/tmp/.streamlit", exist_ok=True)
-
-# Disable usage stats to avoid writing to /.streamlit
+# Force Streamlit to use writable directories on HF Spaces
+os.environ["STREAMLIT_CONFIG_DIR"] = "/tmp/.streamlit"
+os.environ["STREAMLIT_CACHE_DIR"] = "/tmp/.streamlit-cache"
 os.environ["STREAMLIT_BROWSER_GATHERUSAGESTATS"] = "false"
+
+# Also redirect user home for metrics_util.py machine_id file
+os.environ["HOME"] = "/tmp"
+
+# Create dirs
+os.makedirs("/tmp/.streamlit", exist_ok=True)
+os.makedirs("/tmp/.streamlit-cache", exist_ok=True)
+
 
 
 import streamlit as st
