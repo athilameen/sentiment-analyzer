@@ -7,12 +7,6 @@ sdk: docker
 sdk_version: "4.34.0"
 app_file: app.py
 pinned: false
-tags:
-- streamlit
-- machine-learning
-- sentiment-analysis
-short_description: A simple yet smart sentiment analysis tool
-license: mit
 ---
 
 # Sentiment Analyzer
