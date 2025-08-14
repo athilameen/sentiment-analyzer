@@ -1,5 +1,6 @@
 import os
 import sys
+import builtins
 
 # --- Critical: Must be first before any Streamlit imports ---
 os.environ["STREAMLIT_GLOBAL_METRICS"] = "0"  # Completely disable metrics
@@ -21,24 +22,24 @@ if not os.path.exists(CONFIG_PATH):
 enableXsrfProtection = false
 enableCORS = false
 headless = true
-port = 8501
+port = 7860  # Hugging Face requires port 7860
 
 [browser]
 gatherUsageStats = false
 """)
 
-# Monkey patch to prevent Streamlit from writing to root directory
-def safe_makedirs(path, exist_ok=False):
+# Save the original os.makedirs function
+original_makedirs = os.makedirs
+
+# Define our safe directory creation function
+def safe_makedirs(path, mode=0o777, exist_ok=False):
+    # Redirect any attempts to create /.streamlit to /tmp/.streamlit
     if path.startswith('/.streamlit'):
-        # Redirect to our temp directory
         path = path.replace('/.streamlit', '/tmp/.streamlit', 1)
-    return os.makedirs(path, exist_ok=exist_ok)
+    return original_makedirs(path, mode, exist_ok=exist_ok)
 
 # Apply the monkey patch
-import builtins
-if not hasattr(builtins, 'original_makedirs'):
-    builtins.original_makedirs = os.makedirs
-    os.makedirs = safe_makedirs
+os.makedirs = safe_makedirs
 
 # Now import Streamlit
 import streamlit as st
