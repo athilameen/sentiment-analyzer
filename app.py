@@ -2,9 +2,9 @@ import os
 import sys
 
 # --- Critical: Must be first before any Streamlit imports ---
+os.environ["STREAMLIT_GLOBAL_METRICS"] = "0"  # Completely disable metrics
 os.environ["STREAMLIT_CONFIG_DIR"] = "/tmp/.streamlit"
 os.environ["STREAMLIT_CACHE_DIR"] = "/tmp/.streamlit-cache"
-os.environ["STREAMLIT_GLOBAL_METRICS"] = "false"  # Disable metrics completely
 os.environ["STREAMLIT_BROWSER_GATHERUSAGESTATS"] = "false"
 os.environ["HOME"] = "/tmp"
 
@@ -26,6 +26,19 @@ port = 8501
 [browser]
 gatherUsageStats = false
 """)
+
+# Monkey patch to prevent Streamlit from writing to root directory
+def safe_makedirs(path, exist_ok=False):
+    if path.startswith('/.streamlit'):
+        # Redirect to our temp directory
+        path = path.replace('/.streamlit', '/tmp/.streamlit', 1)
+    return os.makedirs(path, exist_ok=exist_ok)
+
+# Apply the monkey patch
+import builtins
+if not hasattr(builtins, 'original_makedirs'):
+    builtins.original_makedirs = os.makedirs
+    os.makedirs = safe_makedirs
 
 # Now import Streamlit
 import streamlit as st
