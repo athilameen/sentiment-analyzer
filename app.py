@@ -141,7 +141,7 @@ with st.spinner("🧠 Training model..."):
     model = MultinomialNB()
     model.fit(X, data['label'])
 
-st.success("✅ Model ready! Enter a sentence below.")
+st.success("✅ Model ready! Enter a sentence below")
 
 # --- Input & Button ---
 user_input = st.text_input("📝 Enter a sentence to analyze:", key="input_text")
